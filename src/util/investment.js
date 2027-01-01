@@ -38,4 +38,5 @@ export const formatter = new Intl.NumberFormat('en-US', {
   currency: 'USD',
   minimumFractionDigits: 0,
   maximumFractionDigits: 0,
+  signDisplay: 'negative', // like the default, but without "-$0"
 });
