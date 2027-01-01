@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 export default function Input({ onChange, userInput }) {
   return (
     <section id="user-input">
