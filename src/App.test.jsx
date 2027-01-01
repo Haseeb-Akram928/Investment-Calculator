@@ -35,7 +35,6 @@ describe("input fields", () => {
     return input;
   }
 
-
   it("can be found by their labels", () => {
     render(<App />);
 
