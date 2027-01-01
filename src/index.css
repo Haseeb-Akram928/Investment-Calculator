@@ -42,6 +42,7 @@ body {
 .input-group {
   display: flex;
   justify-content: space-evenly;
+  align-items: flex-end;
   gap: 1.5rem;
 }
 
@@ -49,7 +50,7 @@ body {
   display: block;
   margin-bottom: 0.25rem;
   font-family: 'Roboto Condensed', sans-serif;
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   font-weight: bold;
   text-transform: uppercase;
 }
@@ -64,9 +65,14 @@ body {
   font-size: 1rem;
 }
 
+.table-wrapper {
+  margin: 2rem 0;
+  overflow-x: auto;
+}
+
 #result {
   max-width: 50rem;
-  margin: 2rem auto;
+  margin: 0 auto;
   padding: 1rem;
   table-layout: fixed;
   border-spacing: 1rem;
@@ -86,4 +92,20 @@ body {
 
 .center {
   text-align: center;
+}
+
+@media (max-width: 30rem) {
+  .input-group {
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+
+  .input-group p {
+    width: calc(50% - 0.75rem);
+  }
+
+  #result {
+    padding: 0.5rem;
+    border-spacing: 0.5rem;
+  }
 }

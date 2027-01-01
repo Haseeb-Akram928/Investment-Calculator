@@ -2,6 +2,7 @@ import { useState } from "react";
 import Header from "./Header.jsx";
 import Input from "./Input";
 import Results from "./Results";
+import { getInputError, parseUserInput } from "./util/validation.js";
 
 function App() {
   const [userInput, setUserInput] = useState({
@@ -11,13 +12,14 @@ function App() {
     duration: 10,
   });
 
-  const inputIsValid = userInput.duration >= 1;
+  const investment = parseUserInput(userInput);
+  const errorMessage = getInputError(investment);
 
   function handleChange(inputIdentifer, newValue) {
     setUserInput((prevUserInput) => {
       return {
         ...prevUserInput,
-        [inputIdentifer]: +newValue,
+        [inputIdentifer]: newValue,
       };
     });
   }
@@ -26,10 +28,12 @@ function App() {
     <>
       <Header />
       <Input userInput={userInput} onChange={handleChange} />
-      {!inputIsValid && (
-        <p className="center">Please enter a valid duration (1 year or more)</p>
+      {errorMessage && (
+        <p className="center" role="alert">
+          {errorMessage}
+        </p>
       )}
-      {inputIsValid && <Results input={userInput} />}
+      {!errorMessage && <Results input={investment} />}
     </>
   );
 }
