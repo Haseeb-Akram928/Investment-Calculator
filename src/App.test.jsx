@@ -24,3 +24,14 @@ describe("results table", () => {
     expect(rows[9]).toEqual(["10", "$33,725", "$1,841", "$11,725", "$22,000"]);
   });
 });
+
+describe("input fields", () => {
+  it("can be found by their labels", () => {
+    render(<App />);
+
+    expect(screen.getByLabelText("Initial Investment").value).toBe("10000");
+    expect(screen.getByLabelText("Annual Investment").value).toBe("1200");
+    expect(screen.getByLabelText("Expected Return (%)").value).toBe("6");
+    expect(screen.getByLabelText("Duration (years)").value).toBe("10");
+  });
+});

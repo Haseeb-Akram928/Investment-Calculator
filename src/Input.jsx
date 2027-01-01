@@ -3,8 +3,9 @@ export default function Input({ onChange, userInput }) {
     <section id="user-input">
       <div className="input-group">
         <p>
-          <label htmlFor="">Initial Investment</label>
+          <label htmlFor="initial-investment">Initial Investment</label>
           <input
+            id="initial-investment"
             type="number"
             required
             value={userInput.initialInvestment}
@@ -12,8 +13,9 @@ export default function Input({ onChange, userInput }) {
           />
         </p>
         <p>
-          <label htmlFor="">Annual Investment</label>
+          <label htmlFor="annual-investment">Annual Investment</label>
           <input
+            id="annual-investment"
             type="number"
             required
             value={userInput.annualInvestment}
@@ -21,8 +23,9 @@ export default function Input({ onChange, userInput }) {
           />
         </p>
         <p>
-          <label htmlFor="">Expected Return</label>
+          <label htmlFor="expected-return">Expected Return (%)</label>
           <input
+            id="expected-return"
             type="number"
             required
             value={userInput.expectedReturn}
@@ -30,8 +33,9 @@ export default function Input({ onChange, userInput }) {
           />
         </p>
         <p>
-          <label htmlFor="">Duration</label>
+          <label htmlFor="duration">Duration (years)</label>
           <input
+            id="duration"
             type="number"
             required
             value={userInput.duration}
