@@ -2,6 +2,8 @@
 
 A small React app that shows how an investment could grow year by year.
 
+![Calculator with the default values and the yearly results](./screenshots/desktop-view.png)
+
 ## Features
 
 - Inputs for the initial investment, the annual investment, the expected return and the duration
